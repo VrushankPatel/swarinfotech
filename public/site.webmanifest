@@ -1,0 +1,16 @@
+{
+  "name": "Swar Infotech — Semiconductor & VLSI Engineering",
+  "short_name": "Swar Infotech",
+  "description": "End-to-end VLSI and semiconductor engineering services from Bangalore — RTL design, UVM verification, DFT, physical design, and post-silicon validation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0B0D",
+  "theme_color": "#0A0B0D",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
