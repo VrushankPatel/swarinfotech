@@ -15,8 +15,8 @@ The file is organized top-to-bottom by **website section**, so HR or content pip
 | `processIntro` & `process` | Stage-gated spec-to-silicon steps (auto-numbered `[01]`, `[02]`, ...) |
 | `approachIntro`, `approach`, `capabilityMatrix`, `engagementModels` | Why Swar Infotech, capability matrix rows, and engagement models |
 | `teamIntro` & `team` | Dedicated **`/team`** page — culture pillars & leadership/engineering profiles |
-| `careersIntro` & `careers` | Dedicated **`/careers`** page — hiring banner, `talentEmail`, benefits, and compact open roles (`category`, `department`, `experience`, `location`, plus modal details `summary`, `responsibilities`, `tags`) |
-| `blogIntro` & `blog` | Dedicated **`/blog`** page & **`/blog/<slug>`** articles (`title`, `category`, `date`, `readTime`, `author`, `excerpt`, `content[]`) |
+| `careersIntro` & `careers` | Dedicated **`/careers`** page — hiring banner, `talentEmail`, benefits, and compact open roles (`status: "open" \| "closed"`, `category`, `department`, `experience`, `location`, plus modal details) |
+| `blogIntro` & `blog` | Dedicated **`/blog`** page & **`/blog/<slug>`** articles (`status: "published" \| "draft"`, `date`, `updatedAt`, `tags`, `excerpt`, and structured `content[]` paragraphs/headings/lists/code) |
 | `contact` | Contact section copy, NDA note, optional webhook `submitEndpoint`, and confirmation text |
 
 ## Pipeline Workflow

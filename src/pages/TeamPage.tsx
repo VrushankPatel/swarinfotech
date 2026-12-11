@@ -84,7 +84,7 @@ export function TeamPage({ content, onConnectLeader }: TeamPageProps) {
           <Reveal className="engagement-grid">
             {content.teamIntro.culturePillars.map((pillar, index) => (
               <div key={pillar.title} className="engagement-card">
-                <span className="engagement-code">PILLAR_{String(index + 1).padStart(2, '0')}</span>
+                <span className="engagement-code">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{pillar.title}</h3>
                 <p>{pillar.description}</p>
               </div>

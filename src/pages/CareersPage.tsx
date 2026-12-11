@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CareerRole, SiteContent } from '@/types/content';
 import { usePageSeo } from '@/hooks/usePageSeo';
 import { Reveal } from '@/components/Reveal';
@@ -11,6 +11,9 @@ export function CareersPage({ content }: CareersPageProps) {
   const canonicalBase = content.company.website.replace(/\/+$/, '');
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [activeRole, setActiveRole] = useState<CareerRole | null>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   usePageSeo({
     title: `VLSI & Semiconductor Careers | ${content.company.name} Bangalore`,
@@ -18,21 +21,26 @@ export function CareersPage({ content }: CareersPageProps) {
     canonicalUrl: `${canonicalBase}/careers`,
   });
 
+  const openRoles = useMemo(
+    () => content.careers.filter((role) => role.status !== 'closed'),
+    [content.careers],
+  );
+
   const filterOptions = useMemo(() => {
     const categories = Array.from(
-      new Set(content.careers.map((r) => r.category).filter(Boolean) as string[]),
+      new Set(openRoles.map((r) => r.category).filter(Boolean) as string[]),
     );
-    const departments = Array.from(new Set(content.careers.map((r) => r.department)));
+    const departments = Array.from(new Set(openRoles.map((r) => r.department)));
     const labels = categories.length > 1 ? categories : departments;
     return ['All', ...labels];
-  }, [content.careers]);
+  }, [openRoles]);
 
   const filteredRoles = useMemo(() => {
-    if (selectedFilter === 'All') return content.careers;
-    return content.careers.filter(
+    if (selectedFilter === 'All') return openRoles;
+    return openRoles.filter(
       (role) => role.category === selectedFilter || role.department === selectedFilter,
     );
-  }, [content.careers, selectedFilter]);
+  }, [openRoles, selectedFilter]);
 
   const talentEmail = content.careersIntro.talentEmail;
 
@@ -44,16 +52,49 @@ export function CareersPage({ content }: CareersPageProps) {
     ? `Application: ${activeRole.title} (${activeRole.department})`
     : defaultSubject;
 
+  const closeModal = () => {
+    setActiveRole(null);
+    window.requestAnimationFrame(() => {
+      openerRef.current?.focus();
+    });
+  };
+
   useEffect(() => {
     if (!activeRole) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setActiveRole(null);
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Tab' && modalRef.current) {
+        const focusable = Array.from(
+          modalRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
@@ -74,7 +115,7 @@ export function CareersPage({ content }: CareersPageProps) {
               {content.careersIntro.hiringStatus}
             </span>
             <span className="status-count">
-              {content.careers.length} OPEN {content.careers.length === 1 ? 'POSITION' : 'POSITIONS'}
+              {openRoles.length} OPEN {openRoles.length === 1 ? 'POSITION' : 'POSITIONS'}
             </span>
           </div>
 
@@ -92,7 +133,7 @@ export function CareersPage({ content }: CareersPageProps) {
 
       <section className="section">
         <div className="container">
-          {content.careers.length > 0 && (
+          {openRoles.length > 0 && (
             <div className="filter-bar" role="tablist" aria-label="Filter roles">
               {filterOptions.map((option) => (
                 <button
@@ -125,11 +166,7 @@ export function CareersPage({ content }: CareersPageProps) {
           ) : (
             <Reveal className="careers-grid">
               {filteredRoles.map((role) => (
-                <article
-                  key={role.id}
-                  className="career-card career-card--compact"
-                  onClick={() => setActiveRole(role)}
-                >
+                <article key={role.id} className="career-card career-card--compact">
                   <div className="career-meta">
                     <span>
                       {role.category ? `${role.category} · ${role.department}` : role.department}
@@ -141,9 +178,10 @@ export function CareersPage({ content }: CareersPageProps) {
                     <span className="career-location">{role.location}</span>
                     <button
                       type="button"
-                      className="team-link career-view-btn"
+                      className="team-link career-view-btn career-card-stretch"
+                      aria-label={`View details for ${role.title}`}
                       onClick={(e) => {
-                        e.stopPropagation();
+                        openerRef.current = e.currentTarget;
                         setActiveRole(role);
                       }}
                     >
@@ -157,9 +195,9 @@ export function CareersPage({ content }: CareersPageProps) {
         </div>
       </section>
 
-      <section className="section section--no-border">
+      <section className="section section--tinted section--no-border">
         <div className="container">
-          <Reveal className="engagement-header">// Why Engineers Join Swar Infotech</Reveal>
+          <Reveal className="engagement-header">Why Engineers Join Swar Infotech</Reveal>
           <Reveal className="engagement-grid">
             {content.careersIntro.benefits.map((benefit, index) => (
               <div key={benefit.title} className="engagement-card">
@@ -176,9 +214,10 @@ export function CareersPage({ content }: CareersPageProps) {
         <div
           className="modal-backdrop"
           role="presentation"
-          onClick={() => setActiveRole(null)}
+          onClick={closeModal}
         >
           <div
+            ref={modalRef}
             className="modal-dialog"
             role="dialog"
             aria-modal="true"
@@ -202,10 +241,11 @@ export function CareersPage({ content }: CareersPageProps) {
                 <div className="career-location">{activeRole.location}</div>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 className="modal-close"
                 aria-label="Close role details"
-                onClick={() => setActiveRole(null)}
+                onClick={closeModal}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M18 6L6 18M6 6l12 12" />

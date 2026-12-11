@@ -16,10 +16,30 @@ function readSiteContent() {
   return JSON.parse(fs.readFileSync(contentPath, 'utf8'));
 }
 
-function buildJsonLd(content: ReturnType<typeof readSiteContent>) {
+function renderJsonLdTags(schemas: unknown[]): string {
+  return schemas
+    .map((schema) => `<script type="application/ld+json">${JSON.stringify(schema)}</script>`)
+    .join('\n    ');
+}
+
+function parseAddress(locationLines: string[] = []) {
+  const street = locationLines.length > 1 ? locationLines.slice(1, -1).join(', ') : locationLines[0] ?? '';
+  const lastLine = locationLines[locationLines.length - 1] ?? '';
+  const postalMatch = lastLine.match(/\b(\d{6})\b/);
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: street || lastLine,
+    addressLocality: lastLine.split(',')[0]?.trim() || 'Bengaluru',
+    postalCode: postalMatch?.[1] ?? undefined,
+    addressCountry: 'IN',
+  };
+}
+
+function buildBaseSchemas(content: ReturnType<typeof readSiteContent>) {
   const company = content.company ?? {};
   const seo = content.seo ?? {};
   const canonical = (company.website ?? 'https://swarinfotech.com').replace(/\/+$/, '');
+  const address = parseAddress(company.location);
 
   const organizationSchema = {
     '@context': 'https://schema.org',
@@ -33,19 +53,7 @@ function buildJsonLd(content: ReturnType<typeof readSiteContent>) {
     description: seo.description ?? '',
     email: company.email ?? 'hello@swarinfotech.com',
     telephone: company.phone ?? '',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '4th Floor, Tower B, Electronic City Phase 1',
-      addressLocality: 'Bengaluru',
-      addressRegion: 'Karnataka',
-      postalCode: '560100',
-      addressCountry: 'IN',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 12.8452,
-      longitude: 77.6602,
-    },
+    address,
     knowsAbout: seo.knowsAbout ?? [],
     areaServed: seo.areaServed ?? ['Worldwide'],
     hasOfferCatalog: {
@@ -75,9 +83,59 @@ function buildJsonLd(content: ReturnType<typeof readSiteContent>) {
     publisher: { '@id': `${canonical}/#organization` },
   };
 
-  return [organizationSchema, websiteSchema]
-    .map((schema) => `<script type="application/ld+json">${JSON.stringify(schema)}</script>`)
-    .join('\n    ');
+  return { canonical, organizationSchema, websiteSchema, address };
+}
+
+function buildBreadcrumbSchema(canonical: string, crumbs: Array<{ name: string; path: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.name,
+      item: `${canonical}${crumb.path}`,
+    })),
+  };
+}
+
+function applyRouteSeoToHtml(
+  templateHtml: string,
+  options: {
+    title: string;
+    description: string;
+    canonicalUrl: string;
+    jsonLd: unknown[];
+    robots?: string;
+  },
+) {
+  const safeTitle = escapeHtmlAttr(options.title);
+  const safeDesc = escapeHtmlAttr(options.description);
+  const safeUrl = escapeHtmlAttr(options.canonicalUrl);
+
+  let html = templateHtml
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${safeDesc}" />`)
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${safeUrl}" />`)
+    .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${safeUrl}" />`)
+    .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${safeTitle}" />`)
+    .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${safeDesc}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${safeTitle}" />`)
+    .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${safeDesc}" />`);
+
+  if (options.robots) {
+    html = html.replace(
+      /<meta name="robots" content="[^"]*"\s*\/?>/,
+      `<meta name="robots" content="${escapeHtmlAttr(options.robots)}" />`,
+    );
+  }
+
+  html = html.replace(
+    /(?:<script type="application\/ld\+json">[\s\S]*?<\/script>\s*)+/,
+    `${renderJsonLdTags(options.jsonLd)}\n    `,
+  );
+
+  return html;
 }
 
 function seoAndStaticAssetsPlugin(): Plugin {
@@ -87,7 +145,7 @@ function seoAndStaticAssetsPlugin(): Plugin {
       const content = readSiteContent();
       const company = content.company ?? {};
       const seo = content.seo ?? {};
-      const canonical = (company.website ?? 'https://swarinfotech.com').replace(/\/+$/, '');
+      const { canonical, organizationSchema, websiteSchema } = buildBaseSchemas(content);
       const title = escapeHtmlAttr(seo.title ?? 'Swar Infotech');
       const description = escapeHtmlAttr(seo.description ?? '');
       const keywords = escapeHtmlAttr(Array.isArray(seo.keywords) ? seo.keywords.join(', ') : '');
@@ -95,6 +153,26 @@ function seoAndStaticAssetsPlugin(): Plugin {
       const ogImage = escapeHtmlAttr(`${canonical}/og-image.svg`);
       const siteName = escapeHtmlAttr(company.name ?? 'Swar Infotech');
       const twitterHandle = escapeHtmlAttr(company.twitterHandle ?? '');
+
+      const faqSchema =
+        Array.isArray(content.faqs) && content.faqs.length > 0
+          ? {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: content.faqs.map((faq: { question: string; answer: string }) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            }
+          : null;
+
+      const schemas = faqSchema
+        ? [organizationSchema, websiteSchema, faqSchema]
+        : [organizationSchema, websiteSchema];
 
       const extraMeta = [
         `<meta property="og:type" content="website" />`,
@@ -120,22 +198,159 @@ function seoAndStaticAssetsPlugin(): Plugin {
         .replace('%SEO_AUTHOR%', author)
         .replace('%SEO_CANONICAL%', escapeHtmlAttr(`${canonical}/`))
         .replace('%SEO_META_EXTRA%', extraMeta)
-        .replace('%SEO_JSON_LD%', buildJsonLd(content));
+        .replace('%SEO_JSON_LD%', renderJsonLdTags(schemas));
     },
     writeBundle(options) {
       const outDir = options.dir ? path.resolve(options.dir) : path.resolve(__dirname, 'dist');
       const content = readSiteContent();
-      const canonical = (content.company?.website ?? 'https://swarinfotech.com').replace(/\/+$/, '');
-      const today = new Date().toISOString().slice(0, 10);
+      const company = content.company ?? {};
+      const { canonical, organizationSchema, websiteSchema, address } = buildBaseSchemas(content);
+      const baseHtml = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+      const companyName = company.name ?? 'Swar Infotech';
 
-      const routes = [
+      const openRoles = (content.careers ?? []).filter(
+        (role: { status?: string }) => role.status !== 'closed',
+      );
+      const publishedPosts = (content.blog ?? []).filter(
+        (post: { status?: string }) => post.status !== 'draft',
+      );
+
+      const routePages: Array<{
+        file: string;
+        title: string;
+        description: string;
+        canonicalUrl: string;
+        jsonLd: unknown[];
+        robots?: string;
+      }> = [
+        {
+          file: 'team/index.html',
+          title: `Leadership & Engineering Team | ${companyName}`,
+          description: content.teamIntro?.subtitle ?? '',
+          canonicalUrl: `${canonical}/team`,
+          jsonLd: [
+            organizationSchema,
+            buildBreadcrumbSchema(canonical, [
+              { name: 'Home', path: '/' },
+              { name: 'Team', path: '/team' },
+            ]),
+          ],
+        },
+        {
+          file: 'careers/index.html',
+          title: `VLSI & Semiconductor Careers | ${companyName} Bangalore`,
+          description: content.careersIntro?.subtitle ?? '',
+          canonicalUrl: `${canonical}/careers`,
+          jsonLd: [
+            organizationSchema,
+            buildBreadcrumbSchema(canonical, [
+              { name: 'Home', path: '/' },
+              { name: 'Careers', path: '/careers' },
+            ]),
+            ...openRoles.map(
+              (role: { title: string; summary: string; department: string }) => ({
+                '@context': 'https://schema.org',
+                '@type': 'JobPosting',
+                title: role.title,
+                description: role.summary,
+                employmentType: 'FULL_TIME',
+                hiringOrganization: {
+                  '@type': 'Organization',
+                  name: company.legalName ?? companyName,
+                  sameAs: canonical,
+                },
+                jobLocation: {
+                  '@type': 'Place',
+                  address,
+                },
+                industry: 'Semiconductors / VLSI',
+                occupationalCategory: role.department,
+              }),
+            ),
+          ],
+        },
+        {
+          file: 'blog/index.html',
+          title: `VLSI & Semiconductor Engineering Blog | ${companyName}`,
+          description: content.blogIntro?.subtitle ?? '',
+          canonicalUrl: `${canonical}/blog`,
+          jsonLd: [
+            organizationSchema,
+            websiteSchema,
+            buildBreadcrumbSchema(canonical, [
+              { name: 'Home', path: '/' },
+              { name: 'Blog', path: '/blog' },
+            ]),
+          ],
+        },
+        ...publishedPosts.map(
+          (post: {
+            slug: string;
+            title: string;
+            excerpt: string;
+            author: string;
+            date: string;
+            updatedAt?: string;
+            category: string;
+          }) => ({
+            file: `blog/${post.slug}/index.html`,
+            title: `${post.title} | ${companyName} Blog`,
+            description: post.excerpt,
+            canonicalUrl: `${canonical}/blog/${post.slug}`,
+            jsonLd: [
+              organizationSchema,
+              buildBreadcrumbSchema(canonical, [
+                { name: 'Home', path: '/' },
+                { name: 'Blog', path: '/blog' },
+                { name: post.title, path: `/blog/${post.slug}` },
+              ]),
+              {
+                '@context': 'https://schema.org',
+                '@type': 'Article',
+                headline: post.title,
+                description: post.excerpt,
+                datePublished: post.date,
+                dateModified: post.updatedAt ?? post.date,
+                author: {
+                  '@type': 'Person',
+                  name: post.author,
+                },
+                publisher: { '@id': `${canonical}/#organization` },
+                articleSection: post.category,
+                mainEntityOfPage: `${canonical}/blog/${post.slug}`,
+              },
+            ],
+          }),
+        ),
+        {
+          file: '404.html',
+          title: `404 — Page Not Found | ${companyName}`,
+          description: 'The requested page could not be found.',
+          canonicalUrl: `${canonical}/`,
+          robots: 'noindex, nofollow',
+          jsonLd: [organizationSchema],
+        },
+      ];
+
+      for (const page of routePages) {
+        const targetPath = path.join(outDir, page.file);
+        fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+        fs.writeFileSync(targetPath, applyRouteSeoToHtml(baseHtml, page), 'utf8');
+      }
+
+      const routes: Array<{
+        loc: string;
+        lastmod?: string;
+        priority: string;
+        changefreq: string;
+      }> = [
         { loc: `${canonical}/`, priority: '1.0', changefreq: 'weekly' },
         { loc: `${canonical}/team`, priority: '0.8', changefreq: 'monthly' },
         { loc: `${canonical}/careers`, priority: '0.9', changefreq: 'weekly' },
         { loc: `${canonical}/blog`, priority: '0.9', changefreq: 'weekly' },
-        ...(content.blog ?? []).map((post: { slug: string; date?: string }) => ({
+        ...publishedPosts.map((post: { slug: string; date: string; updatedAt?: string }) => ({
           loc: `${canonical}/blog/${post.slug}`,
-          lastmod: post.date ?? today,
+          lastmod: post.updatedAt ?? post.date,
           priority: '0.7',
           changefreq: 'monthly',
         })),
@@ -156,11 +371,13 @@ function seoAndStaticAssetsPlugin(): Plugin {
           [
             '  <url>',
             `    <loc>${route.loc}</loc>`,
-            `    <lastmod>${route.lastmod ?? today}</lastmod>`,
+            route.lastmod ? `    <lastmod>${route.lastmod}</lastmod>` : null,
             `    <changefreq>${route.changefreq}</changefreq>`,
             `    <priority>${route.priority}</priority>`,
             '  </url>',
-          ].join('\n'),
+          ]
+            .filter(Boolean)
+            .join('\n'),
         ),
         '</urlset>',
         '',

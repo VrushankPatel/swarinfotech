@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { SiteContent } from '@/types/content';
+import type { BlogContentBlock, SiteContent } from '@/types/content';
 import { usePageSeo } from '@/hooks/usePageSeo';
 import { Link } from '@/router';
 import { Reveal } from '@/components/Reveal';
@@ -9,14 +9,54 @@ interface BlogPageProps {
   slug?: string;
 }
 
+function renderContentBlock(block: BlogContentBlock, index: number) {
+  if (typeof block === 'string') {
+    return <p key={index}>{block}</p>;
+  }
+  if (block.type === 'heading') {
+    return (
+      <h2 key={index} className="blog-subheading">
+        {block.text}
+      </h2>
+    );
+  }
+  if (block.type === 'list') {
+    return (
+      <ul key={index} className="role-responsibilities blog-list">
+        {block.items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    );
+  }
+  if (block.type === 'code') {
+    return (
+      <pre key={index} className="blog-code" aria-label={block.language ? `${block.language} code snippet` : 'Code snippet'}>
+        <code>{block.code}</code>
+      </pre>
+    );
+  }
+  return null;
+}
+
 export function BlogPage({ content, slug }: BlogPageProps) {
   const canonicalBase = content.company.website.replace(/\/+$/, '');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const activePost = useMemo(
-    () => (slug ? content.blog.find((post) => post.slug === slug) : undefined),
-    [content.blog, slug],
+  const publishedPosts = useMemo(
+    () => content.blog.filter((post) => post.status !== 'draft'),
+    [content.blog],
   );
+
+  const activePost = useMemo(
+    () => (slug ? publishedPosts.find((post) => post.slug === slug) : undefined),
+    [publishedPosts, slug],
+  );
+
+  const relatedPosts = useMemo(() => {
+    if (!activePost) return [];
+    return publishedPosts.filter((post) => post.slug !== activePost.slug).slice(0, 2);
+  }, [activePost, publishedPosts]);
 
   usePageSeo(
     activePost
@@ -33,14 +73,14 @@ export function BlogPage({ content, slug }: BlogPageProps) {
   );
 
   const categories = useMemo(() => {
-    const unique = Array.from(new Set(content.blog.map((p) => p.category)));
+    const unique = Array.from(new Set(publishedPosts.map((p) => p.category)));
     return ['All', ...unique];
-  }, [content.blog]);
+  }, [publishedPosts]);
 
   const filteredPosts = useMemo(() => {
-    if (selectedCategory === 'All') return content.blog;
-    return content.blog.filter((post) => post.category === selectedCategory);
-  }, [content.blog, selectedCategory]);
+    if (selectedCategory === 'All') return publishedPosts;
+    return publishedPosts.filter((post) => post.category === selectedCategory);
+  }, [publishedPosts, selectedCategory]);
 
   if (slug && !activePost) {
     return (
@@ -74,7 +114,17 @@ export function BlogPage({ content, slug }: BlogPageProps) {
             <div className="blog-article-meta">
               <span>{activePost.author}</span>
               <span>·</span>
-              <time dateTime={activePost.date}>{activePost.date}</time>
+              <span>
+                Published <time dateTime={activePost.date}>{activePost.date}</time>
+              </span>
+              {activePost.updatedAt && activePost.updatedAt !== activePost.date && (
+                <>
+                  <span>·</span>
+                  <span>
+                    Updated <time dateTime={activePost.updatedAt}>{activePost.updatedAt}</time>
+                  </span>
+                </>
+              )}
               <span>·</span>
               <span>{activePost.readTime}</span>
             </div>
@@ -85,13 +135,21 @@ export function BlogPage({ content, slug }: BlogPageProps) {
           <div className="container">
             <div className="blog-article-body">
               <p className="blog-lead">{activePost.excerpt}</p>
-              {activePost.content.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
+              {activePost.content.map((block, idx) => renderContentBlock(block, idx))}
+
+              {activePost.tags && activePost.tags.length > 0 && (
+                <div className="career-tags">
+                  {activePost.tags.map((tag) => (
+                    <span key={tag} className="tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               <div className="blog-article-cta">
                 <div>
-                  <h3>Need help with {activePost.category.toLowerCase()} on your tape-out?</h3>
+                  <h3>Need help with {activePost.category} on your tape-out?</h3>
                   <p>Talk directly with our Bangalore engineering leads.</p>
                 </div>
                 <Link to="/#contact" className="btn btn-primary">
@@ -99,6 +157,32 @@ export function BlogPage({ content, slug }: BlogPageProps) {
                 </Link>
               </div>
             </div>
+
+            {relatedPosts.length > 0 && (
+              <div className="related-posts">
+                <div className="engagement-header">Related Engineering Notes</div>
+                <div className="careers-grid">
+                  {relatedPosts.map((post) => (
+                    <article key={post.slug} className="blog-card">
+                      <div className="career-meta">
+                        <span>{post.category}</span>
+                        <span>{post.readTime}</span>
+                      </div>
+                      <h2 className="blog-card-title">
+                        <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                      </h2>
+                      <p className="blog-card-excerpt">{post.excerpt}</p>
+                      <div className="career-footer">
+                        <span className="career-location">{post.date}</span>
+                        <Link to={`/blog/${post.slug}`} className="team-link">
+                          READ ARTICLE →
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       </article>
@@ -117,7 +201,7 @@ export function BlogPage({ content, slug }: BlogPageProps) {
 
       <section className="section section--no-border">
         <div className="container">
-          {content.blog.length > 0 && (
+          {publishedPosts.length > 0 && (
             <div className="filter-bar" role="tablist" aria-label="Filter articles by topic">
               {categories.map((cat) => (
                 <button

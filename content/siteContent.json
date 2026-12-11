@@ -2,7 +2,7 @@
   "company": {
     "name": "Swar Infotech",
     "legalName": "Swar Infotech Pvt. Ltd.",
-    "tagline": "VLSI and semiconductor design engineering services — from RTL to GDSII silicon, based in Bangalore.",
+    "tagline": "VLSI and semiconductor design engineering services from RTL to GDSII silicon, based in Bangalore.",
     "location": [
       "Swar Infotech Pvt. Ltd.",
       "4th Floor, Tower B, Electronic City Phase 1",
@@ -13,12 +13,12 @@
     "website": "https://swarinfotech.com",
     "twitterHandle": "@swarinfotech",
     "copyright": "© 2026 SWAR INFOTECH PVT. LTD.",
-    "buildMeta": "BANGALORE, IN // RTL → GDSII"
+    "buildMeta": "BENGALURU, INDIA"
   },
 
   "seo": {
-    "title": "Swar Infotech — VLSI & Semiconductor Design Engineering Services | Bangalore",
-    "description": "Swar Infotech is a Bangalore-based VLSI and semiconductor engineering services company delivering end-to-end SoC & ASIC design, RTL design, UVM verification, DFT, physical design (3nm–180nm), STA signoff, and post-silicon validation.",
+    "title": "Swar Infotech | VLSI & Semiconductor Design Engineering Services | Bangalore",
+    "description": "Swar Infotech is a Bangalore-based VLSI and semiconductor engineering services company delivering SoC & ASIC design, SystemVerilog RTL, UVM verification, DFT, physical design (3nm to 180nm), STA signoff, and post-silicon validation.",
     "keywords": [
       "VLSI design services",
       "semiconductor engineering services",
@@ -66,11 +66,11 @@
     "headingBefore": "We design",
     "headingHighlight": "silicon",
     "headingAfter": "that ships.",
-    "summary": "Swar Infotech is a VLSI and semiconductor design services company based in Bangalore. We help fabless semiconductor firms and OEM system houses take custom ASICs and SoCs from specification to production — RTL design, UVM verification, DFT, physical implementation, and post-silicon validation.",
+    "summary": "Swar Infotech is a VLSI and semiconductor engineering partner in Bangalore. We help fabless companies and OEM system teams deliver custom ASICs and SoCs from specification to production across RTL design, UVM verification, DFT, physical implementation, and post-silicon validation.",
     "stats": [
       { "value": "RTL → GDSII", "label": "Full ASIC Flow" },
-      { "value": "3nm – 180nm", "label": "FinFET & Planar Nodes" },
-      { "value": "12.8452° N", "label": "Electronic City, BLR" }
+      { "value": "3nm to 180nm", "label": "FinFET & Planar Nodes" },
+      { "value": "IP-Isolated ODC", "label": "Bengaluru Delivery" }
     ]
   },
 
@@ -81,11 +81,11 @@
     },
     {
       "category": "Process Nodes",
-      "items": ["3nm / 5nm / 7nm", "12nm–28nm", "65nm–180nm"]
+      "items": ["3nm / 5nm / 7nm", "12nm to 28nm", "65nm to 180nm"]
     },
     {
       "category": "Standards & IP",
-      "items": ["AMBA AXI / CHI", "PCIe Gen5/6", "UCIe / DDR5 / RISC-V"]
+      "items": ["AMBA AXI / CHI", "PCIe Gen5 / 6", "UCIe / DDR5 / RISC-V"]
     },
     {
       "category": "Target Verticals",
@@ -95,7 +95,7 @@
 
   "capabilitiesIntro": {
     "title": "End-to-end silicon engineering.",
-    "subtitle": "We cover the full VLSI and semiconductor design lifecycle — from SoC architecture definition and SystemVerilog RTL coding to GDSII signoff and post-silicon bring-up."
+    "subtitle": "We cover the full VLSI and semiconductor design lifecycle from SoC architecture and SystemVerilog RTL coding to GDSII signoff and post-silicon bring-up."
   },
   "capabilities": [
     {
@@ -125,23 +125,58 @@
     },
     {
       "title": "Turnkey ASIC",
-      "description": "Single-point engineering ownership from RTL to volume production — foundry shuttle/mask coordination, OSAT packaging, qualification, and supply management.",
+      "description": "Single-point engineering ownership from RTL to volume production, including foundry shuttle coordination, OSAT packaging, qualification, and supply management.",
       "tags": ["Foundry", "OSAT", "Qualification", "Volume"]
     }
   ],
 
   "processIntro": {
     "title": "From spec to silicon.",
-    "subtitle": "A stage-gated VLSI engineering flow with clear ownership at every milestone — designed to de-risk tape-out and accelerate time-to-volume."
+    "subtitle": "A stage-gated VLSI engineering flow with clear inputs, signoff deliverables, and ownership at every milestone."
   },
   "process": [
-    { "title": "Architecture", "description": "Spec & micro-architecture definition." },
-    { "title": "RTL Design", "description": "SystemVerilog coding, lint, and CDC checks." },
-    { "title": "Verification", "description": "UVM, formal, and coverage closure." },
-    { "title": "Synthesis & DFT", "description": "Logic synthesis, scan, and MBIST." },
-    { "title": "Physical Design", "description": "P&R, CTS, and STA signoff." },
-    { "title": "Tape-out", "description": "DRC/LVS clean GDSII to foundry." },
-    { "title": "Post-Si & Ramp", "description": "Validation and volume production." }
+    {
+      "title": "Architecture",
+      "description": "Spec, PPA budgeting, and micro-architecture definition.",
+      "deliverable": "Output: Micro-arch spec & clock/power plan",
+      "tools": "SystemC · Python"
+    },
+    {
+      "title": "RTL Design",
+      "description": "SystemVerilog coding, lint, UPF intent, and CDC/RDC checks.",
+      "deliverable": "Output: Synthesizable RTL & CDC clean signoff",
+      "tools": "SpyGlass · Jasper"
+    },
+    {
+      "title": "Verification",
+      "description": "UVM testbench, formal proofs, and coverage closure.",
+      "deliverable": "Output: 100% vPlan & code/functional coverage",
+      "tools": "VCS · Xcelium · Questa"
+    },
+    {
+      "title": "Synthesis & DFT",
+      "description": "Logic synthesis, scan compression, MBIST, and ATPG.",
+      "deliverable": "Output: Mapped netlist & >99% ATPG patterns",
+      "tools": "Design Compiler · Tessent"
+    },
+    {
+      "title": "Physical Design",
+      "description": "Floorplan, P&R, CTS, EM/IR, and MCMM STA signoff.",
+      "deliverable": "Output: Timing & power-signoff clean database",
+      "tools": "Innovus · Fusion · PrimeTime"
+    },
+    {
+      "title": "Tape-out",
+      "description": "DRC/LVS/antenna verification and GDSII foundry release.",
+      "deliverable": "Output: Foundry-accepted GDSII & mask release",
+      "tools": "Calibre · IC Validator"
+    },
+    {
+      "title": "Post-Si & Ramp",
+      "description": "Board bring-up, PVT characterization, and ATE ramp.",
+      "deliverable": "Output: Qualified silicon & production test",
+      "tools": "ATE · Bench Lab"
+    }
   ],
 
   "approachIntro": {
@@ -151,11 +186,11 @@
   "approach": [
     {
       "title": "Engineering depth across the flow",
-      "description": "Teams that have taped out production silicon at advanced FinFET and planar nodes — engineers who own PPA and timing closure from RTL to GDSII."
+      "description": "Teams that have taped out production silicon at advanced FinFET and planar nodes. Engineers own PPA and timing closure from RTL to GDSII."
     },
     {
       "title": "Foundry and EDA fluency",
-      "description": "Hands-on alignment with leading foundry PDKs and deep production fluency across Synopsys, Cadence, and Siemens EDA toolchains."
+      "description": "Hands-on alignment with leading foundry PDKs and production fluency across Synopsys, Cadence, and Siemens EDA toolchains."
     },
     {
       "title": "IP-secure by design",
@@ -163,25 +198,55 @@
     }
   ],
   "capabilityMatrix": [
-    { "area": "RTL & SoC Architecture", "level": "DEEP" },
-    { "area": "UVM Verification & DFT", "level": "DEEP" },
-    { "area": "Physical Design & STA", "level": "STRONG" },
-    { "area": "Post-Silicon Validation", "level": "STRONG" },
-    { "area": "Turnkey ASIC Management", "level": "ACTIVE" },
-    { "area": "Process Node Coverage", "level": "3nm - 180nm" }
+    { "area": "SoC & ASIC Design", "scope": "SystemVerilog · Lint · CDC / RDC" },
+    { "area": "Functional Verification", "scope": "UVM · Formal · SVA · Emulation" },
+    { "area": "Design for Test (DFT)", "scope": "Scan · ATPG · MBIST · JTAG" },
+    { "area": "Physical Design & Signoff", "scope": "P&R · CTS · MCMM STA · DRC / LVS" },
+    { "area": "Post-Silicon Validation", "scope": "Bring-up · PVT Char · ATE" },
+    { "area": "Process Node Coverage", "scope": "3nm to 180nm" }
   ],
   "engagementModels": [
     {
       "title": "Turnkey Spec-to-GDSII",
-      "description": "Fixed-milestone ownership for blocks, subsystems, or full ASICs with signoff deliverables."
+      "description": "Fixed-milestone ownership for blocks, subsystems, or full ASICs with signoff deliverables and predictable schedules.",
+      "bestFor": "Best for: Defined block or full-chip milestones"
     },
     {
       "title": "Dedicated ODC Pod",
-      "description": "IP-isolated Bangalore engineering team integrated directly into your roadmap and EDA flow."
+      "description": "An Offshore Development Center (ODC): an IP-isolated Bangalore engineering team working exclusively on your roadmap under your security policies and EDA flow.",
+      "bestFor": "Best for: Multi-quarter roadmap capacity"
     },
     {
       "title": "Tape-Out Surge Support",
-      "description": "Senior RTL, UVM, DFT, or P&R specialists deployed rapidly to unblock critical schedule gates."
+      "description": "Senior RTL, UVM, DFT, or P&R specialists deployed within 2 to 3 weeks to unblock critical timing, coverage, or signoff gates.",
+      "bestFor": "Best for: Pre-tape-out schedule recovery"
+    }
+  ],
+
+  "faqsIntro": {
+    "title": "Common engineering & engagement questions.",
+    "subtitle": "Straight answers on IP ownership, EDA tool licensing, ODC setup, and team ramp timelines."
+  },
+  "faqs": [
+    {
+      "question": "Who owns the RTL, verification IP, and GDSII outputs?",
+      "answer": "Clients retain 100% ownership of all foreground IP, RTL, testbenches, scripts, and GDSII databases created under the engagement, governed by mutual NDA and Master Services Agreement."
+    },
+    {
+      "question": "How are EDA licenses and compute environments handled?",
+      "answer": "Most ODC and surge engagements run securely over VPN/VDI inside the client's existing EDA license and compute environment. For turnkey milestones, we coordinate licensing and compute provisioning upfront during scoping."
+    },
+    {
+      "question": "How fast can a dedicated Bangalore pod ramp up?",
+      "answer": "Surge specialists in RTL, UVM, DFT, or Physical Design typically onboard within 2 to 3 weeks after NDA execution. A full multi-discipline ODC pod ramps in 4 to 6 weeks."
+    },
+    {
+      "question": "How do you protect confidential silicon IP?",
+      "answer": "Projects operate on isolated VLANs with role-based access control, disabled USB/external media ports, encrypted endpoints, and strict NDA-bound team rosters."
+    },
+    {
+      "question": "What time-zone overlap do you support for US and European teams?",
+      "answer": "Our Bengaluru teams structure daily engineering standups and signoff reviews with dedicated overlap windows for North America (morning/evening IST) and full working-day overlap with Europe and APAC."
     }
   ],
 
@@ -192,7 +257,7 @@
     "culturePillars": [
       {
         "title": "Tape-out accountability",
-        "description": "Every lead stays directly involved in reviews, timing closure, and signoff checklists — not removed layers of management."
+        "description": "Every lead stays directly involved in reviews, timing closure, and signoff checklists rather than delegating through management layers."
       },
       {
         "title": "Cross-domain fluency",
@@ -225,7 +290,7 @@
       "name": "Vikram Krishnan",
       "role": "Physical Design Lead",
       "experience": "14+ Years",
-      "focus": "7nm–180nm P&R & STA Signoff",
+      "focus": "7nm to 180nm P&R & STA Signoff",
       "bio": "14+ years in physical implementation and signoff. Experience spanning 7nm to 180nm across foundries, with focus on low-power and high-performance designs.",
       "linkedin": ""
     }
@@ -234,18 +299,18 @@
   "careersIntro": {
     "title": "Build silicon with us.",
     "subtitle": "We are hiring hands-on VLSI engineers in Bangalore who want direct ownership from block architecture to tape-out.",
-    "hiringStatus": "Actively Hiring — Electronic City, Bengaluru",
+    "hiringStatus": "Actively Hiring: Electronic City, Bengaluru",
     "talentEmail": "talent@swarinfotech.com",
     "applyNote": "To apply for any open position, please email your resume and the role title directly to our Talent Team.",
-    "emptyMessage": "No open positions are listed right now — you can still share your resume with our Talent Team.",
+    "emptyMessage": "No open positions are listed right now. You can still share your resume with our Talent Team.",
     "benefits": [
       {
         "title": "End-to-End Silicon Ownership",
-        "description": "Own blocks, subsystems, and signoff milestones from RTL or netlist through DRC/LVS-clean GDSII and post-silicon bring-up — never siloed into repetitive script running."
+        "description": "Own blocks, subsystems, and signoff milestones from RTL or netlist through DRC/LVS-clean GDSII and post-silicon bring-up, never siloed into repetitive script running."
       },
       {
         "title": "Dedicated EDA & Compute Clusters",
-        "description": "Work on high-throughput compute farms running Synopsys, Cadence, and Siemens EDA flows — Fusion Compiler, Innovus, PrimeTime, VCS, Jasper, and Tessent."
+        "description": "Work on high-throughput compute farms running Synopsys, Cadence, and Siemens EDA flows: Fusion Compiler, Innovus, PrimeTime, VCS, Jasper, and Tessent."
       },
       {
         "title": "Leading-Edge Nodes & Foundries",
@@ -253,7 +318,7 @@
       },
       {
         "title": "Principal-Led Engineering Pods",
-        "description": "Collaborate directly with founding architects and 12–15+ year tape-out veterans in flat pods featuring weekly design clinics and timing signoff reviews."
+        "description": "Collaborate directly with founding architects and 12 to 15+ year tape-out veterans in flat pods featuring weekly design clinics and timing signoff reviews."
       },
       {
         "title": "Flexible Hybrid & E-City Campus",
@@ -268,6 +333,7 @@
   "careers": [
     {
       "id": "sr-pd-engineer",
+      "status": "open",
       "title": "Senior Physical Design Engineer",
       "category": "Engineering",
       "department": "Physical Implementation",
@@ -283,6 +349,7 @@
     },
     {
       "id": "uvm-verif-lead",
+      "status": "open",
       "title": "Staff Functional Verification Engineer",
       "category": "Engineering",
       "department": "Verification",
@@ -298,6 +365,7 @@
     },
     {
       "id": "rtl-design-engineer",
+      "status": "open",
       "title": "RTL Design Engineer",
       "category": "Engineering",
       "department": "SoC & ASIC Design",
@@ -313,6 +381,7 @@
     },
     {
       "id": "dft-engineer",
+      "status": "open",
       "title": "DFT & ATPG Engineer",
       "category": "Engineering",
       "department": "Design for Test",
@@ -335,45 +404,98 @@
   "blog": [
     {
       "slug": "cdc-rdc-signoff-checklist-for-multi-clock-socs",
+      "status": "published",
       "title": "CDC & RDC Signoff Checklist for Multi-Clock SoCs",
       "category": "RTL Design",
       "date": "2026-11-18",
+      "updatedAt": "2026-11-22",
       "readTime": "6 min read",
       "author": "Rohit Patel",
+      "tags": ["CDC", "RDC", "SystemVerilog", "Signoff"],
       "excerpt": "How to eliminate late-stage metastability waivers by locking down synchronizer constraints, gray-coded FIFOs, and reset-domain crossings before synthesis freeze.",
       "content": [
         "Clock Domain Crossing (CDC) and Reset Domain Crossing (RDC) bugs remain among the highest-risk silicon failure modes because they frequently escape functional RTL simulation.",
+        {
+          "type": "heading",
+          "text": "1. Lock Clock & Reset Topology Before CDC Runs"
+        },
         "At Swar Infotech, we treat structural and formal CDC/RDC closure as a continuous gate starting at IP integration rather than a pre-tape-out cleanup sprint.",
-        "Key rules we enforce across client SoCs: define explicit clock groups and generated clocks in SDC before first CDC runs, ban glitch-prone combinational logic on cross-domain signals, verify multi-bit buses use handshake or gray-coded asynchronous FIFOs, and prove reset sequencing assertions formally.",
+        {
+          "type": "list",
+          "items": [
+            "Define explicit asynchronous clock groups and generated clocks in SDC before running structural CDC checks.",
+            "Eliminate combinational logic between launch flops and synchronizer input stages to prevent glitch propagation.",
+            "Enforce Gray-coded pointers or closed-loop handshake protocols on every multi-bit cross-domain bus.",
+            "Verify asynchronous reset assertion and synchronous de-assertion across power-gated UPF islands."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Sample CDC Clock-Group Constraint Discipline"
+        },
+        {
+          "type": "code",
+          "language": "tcl",
+          "code": "set_clock_groups -asynchronous \\\n  -group [get_clocks {clk_sys clk_sys_div2}] \\\n  -group [get_clocks {clk_pcie_rx}]\n\nset_false_path -from [get_clocks clk_sys] -to [get_pins u_sync_*/D]"
+        },
         "Running RDC analysis alongside UPF power-domain isolation checks catches subtle retention and power-gating reset glitches long before physical implementation begins."
       ]
     },
     {
       "slug": "closing-sta-across-corners-at-5nm-and-below",
+      "status": "published",
       "title": "Practical Strategies for Closing MCMM STA at Advanced FinFET Nodes",
       "category": "Physical Design",
       "date": "2026-10-29",
+      "updatedAt": "2026-11-02",
       "readTime": "7 min read",
       "author": "Vikram Krishnan",
+      "tags": ["STA", "FinFET", "MCMM", "Physical Design"],
       "excerpt": "Managing POCV variation, clock tree skew budgets, and cross-corner setup/hold ping-pong during late-stage physical ECOs.",
       "content": [
         "Moving from planar or 16nm nodes to 5nm and 3nm FinFET technologies amplifies interconnect RC dominance and multi-corner variation.",
+        {
+          "type": "heading",
+          "text": "Avoiding Setup/Hold Ping-Pong"
+        },
         "In multi-corner multi-mode (MCMM) signoff, fixing a hold violation at a fast-cold corner can immediately trigger setup degradation at a slow-hot corner if buffer insertion is not variation-aware.",
-        "Our physical implementation teams rely on unified path-based analysis (PBA) early in post-route optimization, strict max-transition discipline on long top-level routes, and tight useful-skew guardbands so late ECO loops converge cleanly in days rather than weeks."
+        {
+          "type": "list",
+          "items": [
+            "Run Path-Based Analysis (PBA) early on top critical paths rather than relying purely on pessimistic GBA.",
+            "Enforce max-transition limits on long top-level routes before clock tree synthesis.",
+            "Conserve low-Vt cell ratios and reserve ECO spare cells near high-congestion clock sinks."
+          ]
+        },
+        "Our physical implementation teams rely on tight useful-skew guardbands and unified signoff scripts so late ECO loops converge cleanly in days rather than weeks."
       ]
     },
     {
       "slug": "hybrid-uvm-and-formal-verification-for-tapeout-confidence",
+      "status": "published",
       "title": "Combining UVM & Formal Verification for Faster Coverage Closure",
       "category": "Verification",
       "date": "2026-10-04",
+      "updatedAt": "2026-10-08",
       "readTime": "5 min read",
       "author": "Sneha Nair",
+      "tags": ["UVM", "Formal", "Coverage", "Verification"],
       "excerpt": "Where constrained-random UVM regressions fall short on deep corner cases, and how targeted formal apps close X-propagation and arbitration proofs.",
       "content": [
         "Reaching 100% functional coverage on complex NoC arbiters, coherency bridges, and security controllers using simulation alone can burn weeks of compute farm cycles on rare corner interactions.",
-        "By pairing formal property verification with UVM scoreboards, verification teams can mathematically prove deadlock freedom, FIFO overflow immunity, and register-access security invariants early while RTL is still evolving.",
-        "Formal coverage then feeds back into the unified verification plan, allowing simulation compute to focus on end-to-end SoC traffic and performance scenarios."
+        {
+          "type": "heading",
+          "text": "Dividing Work Between Formal and Simulation"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Use formal verification for arbiter starvation checks, FIFO bounds, CSR access policies, and X-propagation proofs.",
+            "Reserve UVM constrained-random regressions for end-to-end SoC dataflows, latency budgets, and protocol stress.",
+            "Merge formal cover properties directly into the unified verification plan."
+          ]
+        },
+        "By pairing formal property verification with UVM scoreboards, verification teams prove critical safety invariants early while RTL is still evolving."
       ]
     }
   ],
@@ -383,7 +505,7 @@
     "subtitle": "Tell us about your chip program. We respond within one business day with the right engineering lead.",
     "ndaNote": "All technical inquiries are treated confidentially and can be covered under a mutual NDA prior to RTL or spec sharing.",
     "submitEndpoint": "",
-    "successMessage": "Message received. Our Bangalore engineering team will respond within one business day.",
+    "successMessage": "Thank you. Your inquiry is ready to send via email, or you can reach us directly at hello@swarinfotech.com.",
     "errorMessage": "Unable to send directly right now. Please email hello@swarinfotech.com."
   }
 }

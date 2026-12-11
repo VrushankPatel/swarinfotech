@@ -13,7 +13,7 @@ export function ProcessSection({ intro, steps }: ProcessSectionProps) {
   } as CSSProperties;
 
   return (
-    <section id="process" className="section">
+    <section id="process" className="section section--tinted">
       <div className="container">
         <Reveal className="cap-header cap-header--compact">
           <div>
@@ -28,9 +28,11 @@ export function ProcessSection({ intro, steps }: ProcessSectionProps) {
         <Reveal className="flow-container" style={flowStyle}>
           {steps.map((step, index) => (
             <div key={step.title} className="flow-step">
-              <span className="step-num mono">[{String(index + 1).padStart(2, '0')}]</span>
+              <span className="step-num mono">{String(index + 1).padStart(2, '0')}</span>
               <h3>{step.title}</h3>
               <p>{step.description}</p>
+              {step.deliverable && <div className="flow-deliverable">{step.deliverable}</div>}
+              {step.tools && <div className="flow-tools">{step.tools}</div>}
             </div>
           ))}
         </Reveal>

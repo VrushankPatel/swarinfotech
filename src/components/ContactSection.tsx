@@ -19,20 +19,34 @@ interface FormValues {
   fullName: string;
   workEmail: string;
   company: string;
+  phone: string;
+  targetNode: string;
   projectDetails: string;
+  website: string; // honeypot
 }
 
 const INITIAL_VALUES: FormValues = {
   fullName: '',
   workEmail: '',
   company: '',
+  phone: '',
+  targetNode: '',
   projectDetails: '',
+  website: '',
 };
+
+function isFreeEmail(email: string): boolean {
+  const domain = email.trim().toLowerCase().split('@')[1];
+  if (!domain) return false;
+  return UI_CONFIG.freeEmailDomains.includes(domain);
+}
 
 export function ContactSection({ company, contact, prefill }: ContactSectionProps) {
   const [inquiryType, setInquiryType] = useState(UI_CONFIG.inquiryOptions[0]);
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'draft_ready' | 'success' | 'error'>(
+    'idle',
+  );
 
   useEffect(() => {
     if (!prefill) return;
@@ -48,13 +62,35 @@ export function ContactSection({ company, contact, prefill }: ContactSectionProp
     if (status !== 'idle') setStatus('idle');
   };
 
+  const buildMailtoHref = (topic: string, data: FormValues) => {
+    const subject = `Project Inquiry: ${topic}${data.company ? ` (${data.company})` : ''}`;
+    const body = [
+      `Name: ${data.fullName}`,
+      `Work Email: ${data.workEmail}`,
+      data.company ? `Company: ${data.company}` : '',
+      data.phone ? `Phone: ${data.phone}` : '',
+      data.targetNode ? `Target Node / Stage: ${data.targetNode}` : '',
+      `Engagement Topic: ${topic}`,
+      '',
+      data.projectDetails,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    return `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const endpoint = contact.submitEndpoint?.trim();
+    if (values.website.trim() !== '') {
+      return;
+    }
 
+    const endpoint = contact.submitEndpoint?.trim();
     if (!endpoint) {
-      setStatus('success');
-      setValues(INITIAL_VALUES);
+      const mailtoHref = buildMailtoHref(inquiryType, values);
+      setStatus('draft_ready');
+      window.location.href = mailtoHref;
       return;
     }
 
@@ -73,18 +109,21 @@ export function ContactSection({ company, contact, prefill }: ContactSectionProp
     }
   };
 
+  const showFreeEmailHint = isFreeEmail(values.workEmail);
+  const currentMailtoHref = buildMailtoHref(inquiryType, values);
+
   return (
     <section id="contact" className="section section--no-border">
       <div className="container">
         <div className="contact-grid">
           <Reveal>
-            <div className="eyebrow">04 / Contact</div>
+            <div className="eyebrow">05 / Contact</div>
             <h2 className="section-title">{contact.title}</h2>
             <p className="section-sub section-sub--spaced">{contact.subtitle}</p>
 
             <div className="contact-info">
               <div className="info-block">
-                <h3>LOCATION</h3>
+                <h3>Location</h3>
                 <address className="info-address">
                   {company.location.map((line, index) => (
                     <Fragment key={line}>
@@ -95,13 +134,13 @@ export function ContactSection({ company, contact, prefill }: ContactSectionProp
                 </address>
               </div>
               <div className="info-block">
-                <h3>EMAIL</h3>
+                <h3>Email</h3>
                 <p>
                   <a href={`mailto:${company.email}`}>{company.email}</a>
                 </p>
               </div>
               <div className="info-block">
-                <h3>PHONE</h3>
+                <h3>Phone</h3>
                 <p>
                   <a href={`tel:${company.phone.replace(/\s+/g, '')}`}>{company.phone}</a>
                 </p>
@@ -111,9 +150,21 @@ export function ContactSection({ company, contact, prefill }: ContactSectionProp
 
           <Reveal>
             <form className="form" id="contactForm" onSubmit={handleSubmit}>
+              <div className="honeypot-field" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={values.website}
+                  onChange={(e) => handleChange('website', e.target.value)}
+                />
+              </div>
+
               <div className="form-group">
                 <label className="form-label" htmlFor="contact-inquiryType">
-                  ENGAGEMENT / TOPIC
+                  Service / Engagement Topic
                 </label>
                 <select
                   id="contact-inquiryType"
@@ -132,58 +183,99 @@ export function ContactSection({ company, contact, prefill }: ContactSectionProp
                 </select>
               </div>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="contact-fullName">
-                  FULL NAME
-                </label>
-                <input
-                  id="contact-fullName"
-                  type="text"
-                  className="form-input"
-                  placeholder="Priya Sharma"
-                  required
-                  value={values.fullName}
-                  onChange={(e) => handleChange('fullName', e.target.value)}
-                />
+              <div className="form-row-2">
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-fullName">
+                    Full Name
+                  </label>
+                  <input
+                    id="contact-fullName"
+                    type="text"
+                    className="form-input"
+                    autoComplete="name"
+                    placeholder="Priya Sharma"
+                    required
+                    value={values.fullName}
+                    onChange={(e) => handleChange('fullName', e.target.value)}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-workEmail">
+                    Work Email
+                  </label>
+                  <input
+                    id="contact-workEmail"
+                    type="email"
+                    className="form-input"
+                    autoComplete="email"
+                    placeholder="name@company.com"
+                    required
+                    value={values.workEmail}
+                    onChange={(e) => handleChange('workEmail', e.target.value)}
+                  />
+                  {showFreeEmailHint && (
+                    <p className="form-hint">
+                      Note: Using a corporate email helps us route your NDA and program scope faster.
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="form-row-2">
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-company">
+                    Company
+                  </label>
+                  <input
+                    id="contact-company"
+                    type="text"
+                    className="form-input"
+                    autoComplete="organization"
+                    placeholder="Acme Silicon Inc."
+                    value={values.company}
+                    onChange={(e) => handleChange('company', e.target.value)}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-phone">
+                    Phone (Optional)
+                  </label>
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    className="form-input"
+                    autoComplete="tel"
+                    placeholder="+91 98..."
+                    value={values.phone}
+                    onChange={(e) => handleChange('phone', e.target.value)}
+                  />
+                </div>
               </div>
 
               <div className="form-group">
-                <label className="form-label" htmlFor="contact-workEmail">
-                  WORK EMAIL
+                <label className="form-label" htmlFor="contact-targetNode">
+                  Target Node or Stage (Optional)
                 </label>
                 <input
-                  id="contact-workEmail"
-                  type="email"
-                  className="form-input"
-                  placeholder="name@company.com"
-                  required
-                  value={values.workEmail}
-                  onChange={(e) => handleChange('workEmail', e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label" htmlFor="contact-company">
-                  COMPANY
-                </label>
-                <input
-                  id="contact-company"
+                  id="contact-targetNode"
                   type="text"
                   className="form-input"
-                  placeholder="Acme Silicon Inc."
-                  value={values.company}
-                  onChange={(e) => handleChange('company', e.target.value)}
+                  placeholder="e.g., 5nm FinFET, RTL freeze, P&R signoff"
+                  value={values.targetNode}
+                  onChange={(e) => handleChange('targetNode', e.target.value)}
                 />
               </div>
 
               <div className="form-group">
                 <label className="form-label" htmlFor="contact-projectDetails">
-                  PROJECT DETAILS
+                  Project Details
                 </label>
                 <textarea
                   id="contact-projectDetails"
                   className="form-textarea"
-                  placeholder="Briefly describe your chip, target node (e.g., 5nm/28nm), EDA flow, and timeline..."
+                  placeholder="Briefly describe your chip scope, EDA flow, and target timeline..."
                   required
                   value={values.projectDetails}
                   onChange={(e) => handleChange('projectDetails', e.target.value)}
@@ -197,18 +289,37 @@ export function ContactSection({ company, contact, prefill }: ContactSectionProp
                 className="btn btn-primary form-submit"
                 disabled={status === 'submitting'}
               >
-                {status === 'submitting' ? 'Sending...' : 'Send Message →'}
+                {status === 'submitting'
+                  ? 'Sending...'
+                  : contact.submitEndpoint?.trim()
+                    ? 'Send Message →'
+                    : 'Prepare Email Inquiry →'}
               </button>
 
-              {status === 'success' && (
-                <p className="form-status" role="status">
-                  {contact.successMessage}
-                </p>
+              {status === 'draft_ready' && (
+                <div className="form-status-box" role="status">
+                  <p className="form-status">
+                    Opening your default mail app with this pre-filled draft. Your form details remain below if you want to edit or resend.
+                  </p>
+                  <a href={currentMailtoHref} className="btn btn-secondary">
+                    Open Email Draft →
+                  </a>
+                </div>
               )}
+
+              {status === 'success' && (
+                <div className="form-status-box" role="status">
+                  <p className="form-status">{contact.successMessage}</p>
+                </div>
+              )}
+
               {status === 'error' && (
-                <p className="form-status form-status--error" role="alert">
-                  {contact.errorMessage}
-                </p>
+                <div className="form-status-box" role="alert">
+                  <p className="form-status form-status--error">{contact.errorMessage}</p>
+                  <a href={currentMailtoHref} className="btn btn-secondary">
+                    Send via Email Draft →
+                  </a>
+                </div>
               )}
             </form>
           </Reveal>

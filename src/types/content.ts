@@ -52,6 +52,8 @@ export interface CapabilityItem {
 export interface ProcessStep {
   title: string;
   description: string;
+  deliverable?: string;
+  tools?: string;
 }
 
 export interface ApproachItem {
@@ -61,12 +63,13 @@ export interface ApproachItem {
 
 export interface MatrixRow {
   area: string;
-  level: string;
+  scope: string;
 }
 
 export interface EngagementModel {
   title: string;
   description: string;
+  bestFor?: string;
 }
 
 export interface CulturePillar {
@@ -103,6 +106,7 @@ export interface CareersIntro extends SectionIntro {
 
 export interface CareerRole {
   id: string;
+  status?: 'open' | 'closed';
   title: string;
   category?: string;
   department: string;
@@ -113,15 +117,29 @@ export interface CareerRole {
   responsibilities: string[];
 }
 
+export type BlogContentBlock =
+  | string
+  | { type: 'heading'; text: string }
+  | { type: 'list'; items: string[] }
+  | { type: 'code'; language?: string; code: string };
+
 export interface BlogPost {
   slug: string;
+  status?: 'published' | 'draft';
   title: string;
   category: string;
   date: string;
+  updatedAt?: string;
   readTime: string;
   author: string;
+  tags?: string[];
   excerpt: string;
-  content: string[];
+  content: BlogContentBlock[];
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export interface ContactContent extends SectionIntro {
@@ -144,6 +162,8 @@ export interface SiteContent {
   approach: ApproachItem[];
   capabilityMatrix: MatrixRow[];
   engagementModels: EngagementModel[];
+  faqsIntro: SectionIntro;
+  faqs: FaqItem[];
   teamIntro: TeamIntro;
   team: TeamMember[];
   careersIntro: CareersIntro;

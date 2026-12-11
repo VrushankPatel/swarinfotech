@@ -37,24 +37,25 @@ export function ApproachSection({
           </Reveal>
 
           <Reveal className="stats-panel">
-            <div className="stats-title">// Capability Matrix</div>
+            <div className="stats-title">Technical Coverage</div>
             {matrix.map((row) => (
               <div key={row.area} className="stat-row">
                 <span className="stat-label">{row.area}</span>
-                <span className="stat-val">{row.level}</span>
+                <span className="stat-val">{row.scope}</span>
               </div>
             ))}
           </Reveal>
         </div>
 
         <Reveal className="engagement-block">
-          <div className="engagement-header">// Engagement Models</div>
+          <div className="engagement-header">Engagement Models</div>
           <div className="engagement-grid">
             {engagementModels.map((model, index) => (
               <div key={model.title} className="engagement-card">
-                <span className="engagement-code">MODE_{String(index + 1).padStart(2, '0')}</span>
+                <span className="engagement-code">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{model.title}</h3>
                 <p>{model.description}</p>
+                {model.bestFor && <div className="engagement-fit">{model.bestFor}</div>}
               </div>
             ))}
           </div>
