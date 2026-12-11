@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { ProcessStep, SectionIntro } from '@/types/content';
 import { Reveal } from '@/components/Reveal';
+import { AsicLifecycleDiagram } from '@/components/AsicLifecycleDiagram';
 
 interface ProcessSectionProps {
   intro: SectionIntro;
@@ -23,6 +24,14 @@ export function ProcessSection({ intro, steps }: ProcessSectionProps) {
           <div>
             <p className="section-sub">{intro.subtitle}</p>
           </div>
+        </Reveal>
+
+        <Reveal className="lifecycle-wrap">
+          <AsicLifecycleDiagram />
+        </Reveal>
+
+        <Reveal className="flow-ref-header">
+          <span className="flow-ref-label mono">Stage Deliverables &amp; EDA Toolchain</span>
         </Reveal>
 
         <Reveal className="flow-container" style={flowStyle}>
