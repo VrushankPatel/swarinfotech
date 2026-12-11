@@ -4,8 +4,8 @@ export interface CompanyInfo {
   tagline: string;
   location: string[];
   email: string;
-  phone: string;
   website: string;
+  linkedinUrl?: string;
   twitterHandle: string;
   copyright: string;
   buildMeta: string;
@@ -143,10 +143,10 @@ export interface FaqItem {
 }
 
 export interface ContactContent extends SectionIntro {
+  panelTitle: string;
+  panelDescription: string;
+  checklist: string[];
   ndaNote: string;
-  submitEndpoint: string;
-  successMessage: string;
-  errorMessage: string;
 }
 
 export interface SiteContent {

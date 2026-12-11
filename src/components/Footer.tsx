@@ -1,12 +1,17 @@
 import type { CompanyInfo } from '@/types/content';
 import { Link } from '@/router';
 import { BrandLogo } from '@/components/BrandLogo';
+import { LinkedInIcon } from '@/components/LinkedInIcon';
 
 interface FooterProps {
   company: CompanyInfo;
 }
 
 export function Footer({ company }: FooterProps) {
+  const projectMailto = `mailto:${company.email}?subject=${encodeURIComponent(
+    `Project Inquiry — ${company.name}`,
+  )}`;
+
   return (
     <footer>
       <div className="container">
@@ -14,6 +19,20 @@ export function Footer({ company }: FooterProps) {
           <div>
             <BrandLogo name={company.name} className="foot-logo" />
             <p className="foot-tagline">{company.tagline}</p>
+            {company.linkedinUrl && (
+              <div className="foot-socials">
+                <a
+                  href={company.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-icon-btn"
+                  aria-label={`${company.name} on LinkedIn`}
+                  title="LinkedIn"
+                >
+                  <LinkedInIcon />
+                </a>
+              </div>
+            )}
           </div>
 
           <div>
@@ -40,9 +59,12 @@ export function Footer({ company }: FooterProps) {
           <div>
             <h4 className="foot-col-title">Connect</h4>
             <div className="foot-col-links">
-              <Link to="/#contact">Start a Project</Link>
-              <a href={`mailto:${company.email}`}>Email Engineering</a>
-              <a href={`tel:${company.phone.replace(/\s+/g, '')}`}>Call {company.phone}</a>
+              <a href={projectMailto}>{company.email}</a>
+              {company.linkedinUrl && (
+                <a href={company.linkedinUrl} target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+              )}
             </div>
           </div>
         </div>

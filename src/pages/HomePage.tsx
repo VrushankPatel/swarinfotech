@@ -6,14 +6,13 @@ import { CapabilitiesSection } from '@/components/CapabilitiesSection';
 import { ProcessSection } from '@/components/ProcessSection';
 import { ApproachSection } from '@/components/ApproachSection';
 import { FaqSection } from '@/components/FaqSection';
-import { ContactSection, type ContactPrefill } from '@/components/ContactSection';
+import { ContactSection } from '@/components/ContactSection';
 
 interface HomePageProps {
   content: SiteContent;
-  contactPrefill?: ContactPrefill;
 }
 
-export function HomePage({ content, contactPrefill }: HomePageProps) {
+export function HomePage({ content }: HomePageProps) {
   const canonicalBase = content.company.website.replace(/\/+$/, '');
 
   usePageSeo({
@@ -35,11 +34,7 @@ export function HomePage({ content, contactPrefill }: HomePageProps) {
         engagementModels={content.engagementModels}
       />
       <FaqSection intro={content.faqsIntro} faqs={content.faqs} />
-      <ContactSection
-        company={content.company}
-        contact={content.contact}
-        prefill={contactPrefill}
-      />
+      <ContactSection company={content.company} contact={content.contact} />
     </>
   );
 }

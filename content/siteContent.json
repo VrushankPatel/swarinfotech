@@ -2,15 +2,15 @@
   "company": {
     "name": "Swar Infotech",
     "legalName": "Swar Infotech Pvt. Ltd.",
-    "tagline": "VLSI and semiconductor design engineering services from RTL to GDSII silicon, based in Bangalore.",
+    "tagline": "We deliver VLSI and semiconductor design engineering services from RTL to GDSII silicon, based in Bangalore.",
     "location": [
       "Swar Infotech Pvt. Ltd.",
       "4th Floor, Tower B, Electronic City Phase 1",
       "Bengaluru, Karnataka 560100, India"
     ],
-    "email": "hello@swarinfotech.com",
-    "phone": "+91 80 1234 5678",
+    "email": "projects@swarinfotech.com",
     "website": "https://swarinfotech.com",
+    "linkedinUrl": "https://www.linkedin.com/company/swarinfotech",
     "twitterHandle": "@swarinfotech",
     "copyright": "© 2026 SWAR INFOTECH PVT. LTD.",
     "buildMeta": "BENGALURU, INDIA"
@@ -66,7 +66,7 @@
     "headingBefore": "We design",
     "headingHighlight": "silicon",
     "headingAfter": "that ships.",
-    "summary": "Swar Infotech is a VLSI and semiconductor engineering partner in Bangalore. We help fabless companies and OEM system teams deliver custom ASICs and SoCs from specification to production across RTL design, UVM verification, DFT, physical implementation, and post-silicon validation.",
+    "summary": "We are an engineering-led, architect-driven semiconductor design services company, combining deep technical expertise, design intelligence and engineering excellence to deliver reliable silicon solutions.",
     "stats": [
       { "value": "RTL → GDSII", "label": "Full ASIC Flow" },
       { "value": "3nm to 180nm", "label": "FinFET & Planar Nodes" },
@@ -186,15 +186,15 @@
   "approach": [
     {
       "title": "Engineering depth across the flow",
-      "description": "Teams that have taped out production silicon at advanced FinFET and planar nodes. Engineers own PPA and timing closure from RTL to GDSII."
+      "description": "Our teams have taped out production silicon at advanced FinFET and planar nodes, owning PPA and timing closure from RTL to GDSII."
     },
     {
       "title": "Foundry and EDA fluency",
-      "description": "Hands-on alignment with leading foundry PDKs and production fluency across Synopsys, Cadence, and Siemens EDA toolchains."
+      "description": "We bring hands-on alignment with leading foundry PDKs and production fluency across Synopsys, Cadence, and Siemens EDA toolchains."
     },
     {
       "title": "IP-secure by design",
-      "description": "Air-gapped project subnets, executed mutual NDAs, role-based access controls, and audited information-security practices."
+      "description": "We isolate every engagement on dedicated subnets backed by mutual NDAs, role-based access controls, and audited security practices."
     }
   ],
   "capabilityMatrix": [
@@ -230,19 +230,19 @@
   "faqs": [
     {
       "question": "Who owns the RTL, verification IP, and GDSII outputs?",
-      "answer": "Clients retain 100% ownership of all foreground IP, RTL, testbenches, scripts, and GDSII databases created under the engagement, governed by mutual NDA and Master Services Agreement."
+      "answer": "You retain 100% ownership of all foreground IP, RTL, testbenches, scripts, and GDSII databases we create under your engagement, governed by mutual NDA and our Master Services Agreement."
     },
     {
       "question": "How are EDA licenses and compute environments handled?",
-      "answer": "Most ODC and surge engagements run securely over VPN/VDI inside the client's existing EDA license and compute environment. For turnkey milestones, we coordinate licensing and compute provisioning upfront during scoping."
+      "answer": "Most of our ODC and surge engagements run securely over VPN/VDI inside your existing EDA license and compute environment. For turnkey milestones, we coordinate licensing and compute provisioning with you upfront during scoping."
     },
     {
       "question": "How fast can a dedicated Bangalore pod ramp up?",
-      "answer": "Surge specialists in RTL, UVM, DFT, or Physical Design typically onboard within 2 to 3 weeks after NDA execution. A full multi-discipline ODC pod ramps in 4 to 6 weeks."
+      "answer": "Our surge specialists in RTL, UVM, DFT, or Physical Design typically onboard within 2 to 3 weeks after NDA execution. A full multi-discipline ODC pod ramps in 4 to 6 weeks."
     },
     {
       "question": "How do you protect confidential silicon IP?",
-      "answer": "Projects operate on isolated VLANs with role-based access control, disabled USB/external media ports, encrypted endpoints, and strict NDA-bound team rosters."
+      "answer": "We run every engagement on isolated VLANs with role-based access control, disabled USB/external media ports, encrypted endpoints, and strict NDA-bound team rosters."
     },
     {
       "question": "What time-zone overlap do you support for US and European teams?",
@@ -252,20 +252,20 @@
 
   "teamIntro": {
     "title": "Built by practitioners.",
-    "subtitle": "A founding leadership and principal engineering team with hands-on tape-out experience across the semiconductor design and manufacturing lifecycle.",
+    "subtitle": "Our founding leadership and principal engineering team brings hands-on tape-out experience across the semiconductor design lifecycle.",
     "cultureTitle": "How our teams operate",
     "culturePillars": [
       {
         "title": "Tape-out accountability",
-        "description": "Every lead stays directly involved in reviews, timing closure, and signoff checklists rather than delegating through management layers."
+        "description": "Our leads stay directly involved in reviews, timing closure, and signoff checklists rather than delegating through management layers."
       },
       {
         "title": "Cross-domain fluency",
-        "description": "RTL, verification, DFT, and physical design engineers work in tightly coupled pods so PPA trade-offs are resolved early."
+        "description": "Our RTL, verification, DFT, and physical design engineers work together in tightly coupled pods so PPA trade-offs are resolved early."
       },
       {
         "title": "Security-first ODCs",
-        "description": "Dedicated VLANs, NDA-cleared workspaces, and strict access governance built for sensitive customer silicon IP."
+        "description": "We operate dedicated VLANs, NDA-cleared workspaces, and strict access governance built around your confidential silicon IP."
       }
     ]
   },
@@ -306,27 +306,27 @@
     "benefits": [
       {
         "title": "End-to-End Silicon Ownership",
-        "description": "Own blocks, subsystems, and signoff milestones from RTL or netlist through DRC/LVS-clean GDSII and post-silicon bring-up, never siloed into repetitive script running."
+        "description": "With us, you own blocks, subsystems, and signoff milestones from RTL or netlist through DRC/LVS-clean GDSII and post-silicon bring-up, never siloed into repetitive script running."
       },
       {
         "title": "Dedicated EDA & Compute Clusters",
-        "description": "Work on high-throughput compute farms running Synopsys, Cadence, and Siemens EDA flows: Fusion Compiler, Innovus, PrimeTime, VCS, Jasper, and Tessent."
+        "description": "Work on our high-throughput compute farms running Synopsys, Cadence, and Siemens EDA flows: Fusion Compiler, Innovus, PrimeTime, VCS, Jasper, and Tessent."
       },
       {
         "title": "Leading-Edge Nodes & Foundries",
-        "description": "Gain production tape-out depth across 3nm, 5nm, 7nm FinFET and mature planar nodes for global AI, automotive, and high-speed networking silicon programs."
+        "description": "Build production tape-out depth with us across 3nm, 5nm, 7nm FinFET and mature planar nodes for global AI, automotive, and high-speed networking silicon programs."
       },
       {
         "title": "Principal-Led Engineering Pods",
-        "description": "Collaborate directly with founding architects and 12 to 15+ year tape-out veterans in flat pods featuring weekly design clinics and timing signoff reviews."
+        "description": "Work directly alongside our founding architects and 12 to 15+ year tape-out veterans in flat pods featuring weekly design clinics and timing signoff reviews."
       },
       {
         "title": "Flexible Hybrid & E-City Campus",
-        "description": "Hybrid work model out of Electronic City Phase 1, Bengaluru, with sustainable sprint cadence outside tape-out windows and zero micromanagement."
+        "description": "We run a hybrid work model out of our Electronic City Phase 1, Bengaluru center, with sustainable sprint cadence outside tape-out windows."
       },
       {
         "title": "Rewards, Health & Technical Growth",
-        "description": "Competitive compensation with tape-out milestone bonuses, family medical coverage, and sponsorship for VLSI conferences, certifications, and publications."
+        "description": "We offer competitive compensation with tape-out milestone bonuses, family medical coverage, and sponsorship for VLSI conferences, certifications, and publications."
       }
     ]
   },
@@ -419,7 +419,7 @@
           "type": "heading",
           "text": "1. Lock Clock & Reset Topology Before CDC Runs"
         },
-        "At Swar Infotech, we treat structural and formal CDC/RDC closure as a continuous gate starting at IP integration rather than a pre-tape-out cleanup sprint.",
+        "In our tape-out flows, we treat structural and formal CDC/RDC closure as a continuous gate starting at IP integration rather than a pre-tape-out cleanup sprint.",
         {
           "type": "list",
           "items": [
@@ -495,17 +495,21 @@
             "Merge formal cover properties directly into the unified verification plan."
           ]
         },
-        "By pairing formal property verification with UVM scoreboards, verification teams prove critical safety invariants early while RTL is still evolving."
+        "By pairing formal property verification with UVM scoreboards, our verification teams prove critical safety invariants early while RTL is still evolving."
       ]
     }
   ],
 
   "contact": {
     "title": "Start a conversation.",
-    "subtitle": "Tell us about your chip program. We respond within one business day with the right engineering lead.",
-    "ndaNote": "All technical inquiries are treated confidentially and can be covered under a mutual NDA prior to RTL or spec sharing.",
-    "submitEndpoint": "",
-    "successMessage": "Thank you. Your inquiry is ready to send via email, or you can reach us directly at hello@swarinfotech.com.",
-    "errorMessage": "Unable to send directly right now. Please email hello@swarinfotech.com."
+    "subtitle": "Email our engineering team directly with your chip program or ODC scope. We respond within one business day.",
+    "panelTitle": "Direct Project Inquiry",
+    "panelDescription": "Write directly to our engineering leads. Helpful details to include in your email:",
+    "checklist": [
+      "Target process node and foundry (e.g., 5nm FinFET, 28nm CMOS)",
+      "Scope and stage (RTL, UVM, DFT, P&R, STA signoff, or Post-Si)",
+      "Preferred engagement model (Turnkey, Dedicated ODC Pod, or Surge Support)"
+    ],
+    "ndaNote": "All technical inquiries are treated confidentially and can be covered under a mutual NDA prior to RTL or spec sharing."
   }
 }

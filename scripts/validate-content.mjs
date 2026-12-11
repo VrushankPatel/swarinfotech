@@ -42,6 +42,9 @@ assertNonEmptyString(data.company?.name, 'company.name');
 assertNonEmptyString(data.company?.legalName, 'company.legalName');
 assertEmail(data.company?.email, 'company.email');
 assertUrl(data.company?.website, 'company.website');
+if (data.company?.linkedinUrl) {
+  assertUrl(data.company.linkedinUrl, 'company.linkedinUrl');
+}
 assertNonEmptyArray(data.company?.location, 'company.location');
 
 assertNonEmptyString(data.seo?.title, 'seo.title');
@@ -134,7 +137,8 @@ data.blog.forEach((post, idx) => {
 });
 
 assertNonEmptyString(data.contact?.title, 'contact.title');
-assertNonEmptyString(data.contact?.successMessage, 'contact.successMessage');
+assertNonEmptyString(data.contact?.panelTitle, 'contact.panelTitle');
+assertNonEmptyArray(data.contact?.checklist, 'contact.checklist');
 
 if (raw.includes('TODO_REQUIRED')) {
   console.warn('WARNING: content/siteContent.json still contains TODO_REQUIRED markers.');

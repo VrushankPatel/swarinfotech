@@ -133,6 +133,16 @@ export function CareersPage({ content }: CareersPageProps) {
 
       <section className="section">
         <div className="container">
+          <Reveal className="cap-header cap-header--compact">
+            <div>
+              <div className="eyebrow">Vacancies</div>
+              <h2 className="section-title">Open Roles.</h2>
+            </div>
+            <p className="section-sub">
+              Explore our active openings across our Bengaluru engineering pods.
+            </p>
+          </Reveal>
+
           {openRoles.length > 0 && (
             <div className="filter-bar" role="tablist" aria-label="Filter roles">
               {filterOptions.map((option) => (
@@ -197,7 +207,15 @@ export function CareersPage({ content }: CareersPageProps) {
 
       <section className="section section--tinted section--no-border">
         <div className="container">
-          <Reveal className="engagement-header">Why Engineers Join Swar Infotech</Reveal>
+          <Reveal className="cap-header cap-header--compact">
+            <div>
+              <div className="eyebrow">Life &amp; Work</div>
+              <h2 className="section-title">Why work with us.</h2>
+            </div>
+            <p className="section-sub">
+              What you can expect when you join our engineering teams in Bengaluru.
+            </p>
+          </Reveal>
           <Reveal className="engagement-grid">
             {content.careersIntro.benefits.map((benefit, index) => (
               <div key={benefit.title} className="engagement-card">

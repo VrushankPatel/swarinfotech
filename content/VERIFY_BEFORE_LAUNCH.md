@@ -4,9 +4,8 @@ The items below were carried over from the initial HTML draft or seeded as sampl
 
 1. **Company Contact & Legal Details (`company`)**
    - Street address (`4th Floor, Tower B, Electronic City Phase 1, Bengaluru, Karnataka 560100, India`)
-   - Phone number (`+91 80 1234 5678`)
-   - Primary email (`hello@swarinfotech.com`) and Talent email (`careersIntro.talentEmail`: `talent@swarinfotech.com`)
-   - Production domain (`company.website`: `https://swarinfotech.com`) and social handle (`twitterHandle`)
+   - Project inquiry email (`projects@swarinfotech.com`) and Talent email (`careersIntro.talentEmail`: `talent@swarinfotech.com`)
+   - Production domain (`company.website`: `https://swarinfotech.com`), LinkedIn URL (`company.linkedinUrl`), and social handle (`twitterHandle`)
 
 2. **Technical Claims (`hero.stats`, `ecosystem`, `capabilities`, `process`, `capabilityMatrix`)**
    - Verify supported node range (`3nm to 180nm`), EDA toolflow list (`Synopsys`, `Cadence`, `Siemens EDA`), and protocol list match actual signed engagements and active engineering capabilities.

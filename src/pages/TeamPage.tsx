@@ -1,14 +1,13 @@
-import type { SiteContent, TeamMember } from '@/types/content';
+import type { SiteContent } from '@/types/content';
 import { usePageSeo } from '@/hooks/usePageSeo';
 import { Link } from '@/router';
 import { Reveal } from '@/components/Reveal';
 
 interface TeamPageProps {
   content: SiteContent;
-  onConnectLeader: (member: TeamMember) => void;
 }
 
-export function TeamPage({ content, onConnectLeader }: TeamPageProps) {
+export function TeamPage({ content }: TeamPageProps) {
   const canonicalBase = content.company.website.replace(/\/+$/, '');
 
   usePageSeo({
@@ -50,13 +49,14 @@ export function TeamPage({ content, onConnectLeader }: TeamPageProps) {
                     LINKEDIN →
                   </a>
                 ) : (
-                  <Link
-                    to="/#contact"
+                  <a
+                    href={`mailto:${content.company.email}?subject=${encodeURIComponent(
+                      `Connect: ${member.name} (${member.role})`,
+                    )}`}
                     className="team-link"
-                    onClick={() => onConnectLeader(member)}
                   >
                     CONNECT →
-                  </Link>
+                  </a>
                 )}
               </article>
             ))}
@@ -66,7 +66,7 @@ export function TeamPage({ content, onConnectLeader }: TeamPageProps) {
 
       <section className="section">
         <div className="container">
-          <Reveal className="cap-header cap-header--compact">
+          <Reveal className="section-header-split">
             <div>
               <div className="eyebrow">Engineering Culture</div>
               <h2 className="section-title">{content.teamIntro.cultureTitle}</h2>

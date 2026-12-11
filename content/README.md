@@ -7,7 +7,7 @@ The file is organized top-to-bottom by **website section**, so HR or content pip
 
 | Section Key | Controls |
 | --- | --- |
-| `company` | Company name, legal name, Bangalore address, email, phone, website, copyright |
+| `company` | Company name, legal name, Bangalore address, project email, website, `linkedinUrl`, copyright |
 | `seo` | Browser title, meta description, VLSI/semiconductor SEO keywords, Schema.org topics |
 | `hero` | Home hero headline, intro summary, and 3 key metrics |
 | `ecosystem` | Technical strip (EDA tools, process nodes, standards/IP, verticals) |
